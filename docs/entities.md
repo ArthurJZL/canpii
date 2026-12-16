@@ -87,7 +87,9 @@ default. See `src/canpii/recognizers/_context.py`.
 
 Weak matches (base score ≤ 0.3) are dropped when a *negative* context word
 such as "phone", "call", "order", "téléphone", "appelez" or "commande"
-appears within 48 characters before them.
+appears within 48 characters before them. `CaQcRamqRecognizer` (base score 0.4)
+applies the same filter to matches without the uppercase bonus, unless one of its
+own context words ("ramq", "carte", "patient", ...) is in that window too.
 
 ## Deliberately deferred
 

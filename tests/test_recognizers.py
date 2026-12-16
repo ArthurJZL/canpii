@@ -116,6 +116,23 @@ class TestRamq:
     def test_impossible_dates_rejected(self, text):
         assert matches(self.rec, text) == []
 
+    @pytest.mark.parametrize(
+        "text",
+        [
+            "Commande case 2401 1503 expédiée.",
+            "Tracking Unit 8501 1203 shipped.",
+        ],
+    )
+    def test_negative_context_drops_match_without_uppercase(self, text):
+        assert matches(self.rec, text) == []
+
+    def test_negative_context_keeps_uppercase(self):
+        assert best(self.rec, "Commande BOUF 9451 1419", "BOUF 9451 1419") == pytest.approx(0.5)
+
+    def test_context_word_overrides_negative_context(self):
+        text = "Suivi du dossier RAMQ bouf 9451 1419"
+        assert best(self.rec, text, "bouf 9451 1419") == pytest.approx(0.40)
+
 
 class TestBcPhn:
     rec = CaBcPhnRecognizer()

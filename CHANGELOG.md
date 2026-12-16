@@ -24,6 +24,13 @@ All notable changes to this project are documented here. The format follows
   corpus (`benchmarks/RESULTS.md` and all README benchmark tables regenerated).
 - `_context.py` and `docs/entities.md` explain why the context lists must stay safe
   under substring matching even though `create_analyzer()` defaults to whole-word.
+- `CaQcRamqRecognizer`: the pattern now carries the birth month (01-12, 51-62) and day
+  (01-31) ranges, so regex exports reject impossible dates too. The Python package
+  still checks that the day exists in the month; exports do not.
+- `CaQcRamqRecognizer`: a match without the uppercase bonus is dropped when a negative
+  context word ("order", "commande", ...) comes within 48 characters before it, unless
+  one of the recognizer's own context words is there too. Uppercase matches are
+  unaffected. Python package only; exports have no negative context.
 
 ### Fixed
 
@@ -31,9 +38,8 @@ All notable changes to this project are documented here. The format follows
   were dropped at Presidio's default 0.4 threshold (#9). Base score raised to 0.40 and
   the uppercase bonus cut to 0.10, so uppercase matches still score 0.50.
   Regex exports carry the new 0.40: in the LiteLLM export, at its 0.4 threshold, RAMQ
-  now matches without context in any letter case, impossible dates included, since
-  exports have no date check. A `--min-score` of up to 0.40 now keeps the RAMQ pattern
-  in regex exports, ContextForge included.
+  now matches without context in any letter case. A `--min-score` of up to 0.40 now
+  keeps the RAMQ pattern in regex exports, ContextForge included.
 
 ## [0.1.0] - 2026-11-05
 

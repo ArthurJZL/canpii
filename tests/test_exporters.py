@@ -56,6 +56,31 @@ def test_litellm_ad_hoc_detects(rng):
     assert rec.analyze(f"NAM {value}", ["CA_HEALTH_NUMBER"])
 
 
+def _exported_ramq() -> PatternRecognizer:
+    items = [i for i in to_litellm_ad_hoc(["CA_HEALTH_NUMBER"]) if "Ramq" in i["name"]]
+    return PatternRecognizer.from_dict(items[0])
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "abcd 9413 1419",  # month 13
+        "ABCD 9450 1519",  # month 50
+        "ABCD 9463 1519",  # month 63
+        "ABCD 9401 0019",  # day 00
+        "ABCD 9401 3219",  # day 32
+        "ROOM 1234 5678",
+    ],
+)
+def test_ramq_export_rejects_impossible_month_or_day(text):
+    assert _exported_ramq().analyze(text, ["CA_HEALTH_NUMBER"]) == []
+
+
+@pytest.mark.parametrize("text", ["BOUF 9451 1419", "bouf94511419", "ABCD 9462-3119"])
+def test_ramq_export_keeps_plausible_dates(text):
+    assert _exported_ramq().analyze(text, ["CA_HEALTH_NUMBER"])
+
+
 def test_litellm_includes_upstream_sin_without_backreference():
     items = to_litellm_ad_hoc(["CA_SIN"])
     regexes = [p["regex"] for i in items for p in i["patterns"]]
