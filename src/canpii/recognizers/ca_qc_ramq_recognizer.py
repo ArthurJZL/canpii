@@ -27,13 +27,13 @@ class CaQcRamqRecognizer(CanadianPatternRecognizer):
     ENTITY = "CA_HEALTH_NUMBER"
     PROVINCE = "QC"
     LABEL = "Quebec health insurance number (RAMQ / NAM)"
-    UNVERIFIED_BONUS = 0.15
+    UNVERIFIED_BONUS = 0.10
 
     PATTERNS = [
         Pattern(
             "RAMQ NAM (medium)",
             r"\b[A-Z]{4}[ -]?\d{4}[ -]?\d{4}\b",
-            0.35,
+            0.40,
         ),
     ]
 

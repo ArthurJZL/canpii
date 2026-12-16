@@ -25,6 +25,16 @@ All notable changes to this project are documented here. The format follows
 - `_context.py` and `docs/entities.md` explain why the context lists must stay safe
   under substring matching even though `create_analyzer()` defaults to whole-word.
 
+### Fixed
+
+- `CaQcRamqRecognizer`: lowercase and title-case NAMs without context scored 0.35 and
+  were dropped at Presidio's default 0.4 threshold (#9). Base score raised to 0.40 and
+  the uppercase bonus cut to 0.10, so uppercase matches still score 0.50.
+  Regex exports carry the new 0.40: in the LiteLLM export, at its 0.4 threshold, RAMQ
+  now matches without context in any letter case, impossible dates included, since
+  exports have no date check. A `--min-score` of up to 0.40 now keeps the RAMQ pattern
+  in regex exports, ContextForge included.
+
 ## [0.1.0] - 2026-11-05
 
 ### Added

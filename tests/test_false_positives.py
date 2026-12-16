@@ -15,6 +15,8 @@ GENERIC = [
     ("en", "Invoice 1234567 totals $12,345.67."),
     ("en", "Room 1234 5678 is on floor 12."),
     ("en", "Product SKU ab123456 is in aisle 7."),
+    ("en", "Code ABCD12345678 on the label."),
+    ("en", "Code abcd12345678 on the label."),
     ("fr", "Appelez-nous au 514-555-0188, poste 1234567."),
     ("fr", "La réunion aura lieu le 2026-11-05."),
     ("fr", "Votre commande 123456789 a été expédiée."),
