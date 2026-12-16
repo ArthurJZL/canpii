@@ -23,13 +23,13 @@ how a hit is counted is stated there. Things to keep in mind when reading it:
   mapping (which ignores `ORGANIZATION`); `create_analyzer()` does not ignore
   `ORGANIZATION`, which slightly favours canpii in the "any type" column only.
 
-Corpus: 1750 sentences (750 positive, 1000 negative), en+fr, seed=2026, threshold=0.4
+Corpus: 1970 sentences (810 positive, 1160 negative), en+fr, seed=2026, threshold=0.4
 
 ### Positives with context words only
 
 | Entity | Gold | P (substring) | R (substring) | P (whole-word) | R (whole-word) |
 |---|---:|---:|---:|---:|---:|
-| CA_HEALTH_NUMBER | 160 | 0.851 | 1.000 | 0.851 | 1.000 |
+| CA_HEALTH_NUMBER | 200 | 0.649 | 1.000 | 0.649 | 1.000 |
 | CA_PASSPORT | 40 | 1.000 | 1.000 | 1.000 | 1.000 |
 | CA_BN | 50 | 1.000 | 1.000 | 1.000 | 1.000 |
 | CA_BANK_ACCOUNT | 100 | 0.714 | 1.000 | 0.714 | 1.000 |
@@ -40,12 +40,22 @@ Corpus: 1750 sentences (750 positive, 1000 negative), en+fr, seed=2026, threshol
 
 | Entity | Gold | P (substring) | R (substring) | P (whole-word) | R (whole-word) |
 |---|---:|---:|---:|---:|---:|
-| CA_HEALTH_NUMBER | 240 | 0.881 | 0.863 | 0.881 | 0.863 |
+| CA_HEALTH_NUMBER | 300 | 0.712 | 0.890 | 0.712 | 0.890 |
 | CA_PASSPORT | 60 | 1.000 | 0.667 | 1.000 | 0.667 |
 | CA_BN | 70 | 1.000 | 0.957 | 1.000 | 0.957 |
 | CA_BANK_ACCOUNT | 160 | 0.714 | 0.625 | 0.714 | 0.625 |
 | CA_DRIVER_LICENSE | 180 | 0.915 | 0.778 | 0.915 | 0.778 |
 | CA_SIN | 40 | 0.660 | 0.875 | 1.000 | 0.875 |
+
+### Lowercase RAMQ without context words
+
+The look-alikes are lowercase codes whose digits form a valid birth date. Without a context word they cannot be told from a NAM, and labeling them negative is a choice: the CA_HEALTH_NUMBER precision above moves with how many the corpus holds. These counts do not.
+
+| Sentences without a context word | Flagged as CA_HEALTH_NUMBER |
+|---|---:|
+| Lowercase NAMs (positives) | 20 of 20 |
+| Lowercase look-alikes with a valid date (negatives) | 80 of 80 |
+| Lowercase codes with an impossible date (negatives) | 0 of 80 |
 
 ## Stock Presidio vs Presidio + canpii
 
@@ -55,35 +65,35 @@ Recall only. Stock Presidio = `AnalyzerEngine` with its default recognizers and 
 
 | Entity | Gold | Stock: same type | Stock: any type | Stock: any type, full span | Stock: any type, threshold 0 | canpii: same type | canpii: any type |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| CA_HEALTH_NUMBER | 160 | 0.000 | 0.700 | 0.400 | 0.744 | 1.000 | 1.000 |
+| CA_HEALTH_NUMBER | 200 | 0.000 | 0.650 | 0.335 | 0.685 | 1.000 | 1.000 |
 | CA_PASSPORT | 40 | 0.000 | 0.200 | 0.200 | 0.700 | 1.000 | 1.000 |
 | CA_BN | 50 | 0.000 | 0.480 | 0.120 | 0.480 | 1.000 | 1.000 |
 | CA_BANK_ACCOUNT | 100 | 0.000 | 0.510 | 0.500 | 0.520 | 1.000 | 1.000 |
 | CA_DRIVER_LICENSE | 120 | 0.000 | 0.617 | 0.425 | 0.617 | 1.000 | 1.000 |
-| **All five canpii entities** | 470 | 0.000 | 0.572 | 0.381 | 0.632 | 1.000 | 1.000 |
+| **All five canpii entities** | 510 | 0.000 | 0.563 | 0.357 | 0.618 | 1.000 | 1.000 |
 | CA_SIN (upstream, off by default) | 20 | 0.000 | 0.100 | 0.100 | 0.100 | 1.000 | 1.000 |
 
 ### Head-to-head recall, all positive sentences
 
 | Entity | Gold | Stock: same type | Stock: any type | Stock: any type, full span | Stock: any type, threshold 0 | canpii: same type | canpii: any type |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| CA_HEALTH_NUMBER | 240 | 0.000 | 0.696 | 0.412 | 0.729 | 0.863 | 0.954 |
+| CA_HEALTH_NUMBER | 300 | 0.000 | 0.643 | 0.347 | 0.670 | 0.890 | 0.963 |
 | CA_PASSPORT | 60 | 0.000 | 0.183 | 0.183 | 0.633 | 0.667 | 0.733 |
 | CA_BN | 70 | 0.000 | 0.429 | 0.100 | 0.486 | 0.957 | 0.971 |
 | CA_BANK_ACCOUNT | 160 | 0.000 | 0.525 | 0.519 | 0.562 | 0.625 | 0.831 |
 | CA_DRIVER_LICENSE | 180 | 0.000 | 0.478 | 0.339 | 0.622 | 0.778 | 0.828 |
-| **All five canpii entities** | 710 | 0.000 | 0.532 | 0.368 | 0.632 | 0.780 | 0.877 |
+| **All five canpii entities** | 770 | 0.000 | 0.525 | 0.345 | 0.617 | 0.797 | 0.887 |
 | CA_SIN (upstream, off by default) | 40 | 0.000 | 0.075 | 0.075 | 0.125 | 0.875 | 0.900 |
 
 ### What stock Presidio calls the gold spans (all positives, >= 0.4)
 
 | Gold entity | Gold | Stock Presidio labels (spans) |
 |---|---:|---|
-| CA_HEALTH_NUMBER | 240 | PHONE_NUMBER (115), DATE_TIME (69), LOCATION (12), PERSON (9), MEDICAL_LICENSE (5), UK_NHS (1) |
+| CA_HEALTH_NUMBER | 300 | PHONE_NUMBER (117), DATE_TIME (86), LOCATION (13), PERSON (13), MEDICAL_LICENSE (8), UK_NHS (1) |
 | CA_PASSPORT | 60 | PERSON (8), LOCATION (3) |
 | CA_BN | 70 | DATE_TIME (26), US_PASSPORT (20), LOCATION (4) |
 | CA_BANK_ACCOUNT | 160 | PHONE_NUMBER (51), DATE_TIME (43), US_BANK_NUMBER (27), PERSON (3), UK_NHS (1) |
 | CA_DRIVER_LICENSE | 180 | US_DRIVER_LICENSE (60), DATE_TIME (24), LOCATION (19), PERSON (7), PHONE_NUMBER (1) |
 | CA_SIN | 40 | DATE_TIME (3), US_SSN (2) |
 
-_elapsed: 36.9s_
+_elapsed: 33.1s_

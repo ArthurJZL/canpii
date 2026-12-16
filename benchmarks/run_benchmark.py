@@ -216,6 +216,31 @@ def table(sub: dict[str, list[int]], whole: dict[str, list[int]]) -> str:
     return "\n".join(lines)
 
 
+def lowercase_ramq_table(analyzer: AnalyzerEngine, corpus: list[LabeledExample]) -> str:
+    """Count flagged sentences for the lowercase RAMQ kinds without a context word.
+
+    The look-alikes carry a valid birth date and are labeled negative by choice, so
+    how many of them the corpus holds moves the CA_HEALTH_NUMBER precision above. The
+    raw counts here do not depend on that choice.
+    """
+    rows = {
+        "ramq_lower": "Lowercase NAMs (positives)",
+        "ramq_lookalike_lower": "Lowercase look-alikes with a valid date (negatives)",
+        "ramq_bad_date_lower": "Lowercase codes with an impossible date (negatives)",
+    }
+    total: Counter = Counter()
+    flagged: Counter = Counter()
+    for ex in corpus:
+        if ex.kind not in rows or ex.has_context:
+            continue
+        total[ex.kind] += 1
+        preds = analyzer.analyze(ex.text, language=ex.language, entities=["CA_HEALTH_NUMBER"])
+        flagged[ex.kind] += bool(preds)
+    lines = ["| Sentences without a context word | Flagged as CA_HEALTH_NUMBER |", "|---|---:|"]
+    lines += [f"| {label} | {flagged[kind]} of {total[kind]} |" for kind, label in rows.items()]
+    return "\n".join(lines)
+
+
 def main() -> None:
     """Run the benchmark and print Markdown tables."""
     ap = argparse.ArgumentParser()
@@ -244,6 +269,15 @@ def main() -> None:
         if args.show_errors and not context_only:
             print("\n".join(sorted(errors)))
             print()
+    print("### Lowercase RAMQ without context words\n")
+    print(
+        "The look-alikes are lowercase codes whose digits form a valid birth date. Without "
+        "a context word they cannot be told from a NAM, and labeling them negative is a "
+        "choice: the CA_HEALTH_NUMBER precision above moves with how many the corpus "
+        "holds. These counts do not.\n"
+    )
+    print(lowercase_ramq_table(whole, corpus))
+    print()
     stock = create_stock_analyzer()
     print("## Stock Presidio vs Presidio + canpii\n")
     print(

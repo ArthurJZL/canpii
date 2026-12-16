@@ -24,6 +24,11 @@ All notable changes to this project are documented here. The format follows
   corpus (`benchmarks/RESULTS.md` and all README benchmark tables regenerated).
 - `_context.py` and `docs/entities.md` explain why the context lists must stay safe
   under substring matching even though `create_analyzer()` defaults to whole-word.
+- Benchmark: the corpus gains lowercase RAMQ positives, lowercase impossible-date
+  near-misses and lowercase valid-date look-alikes labeled negative (1,970 sentences).
+  `benchmarks/RESULTS.md` is regenerated and has a new "Lowercase RAMQ without context
+  words" table of raw counts. The README benchmark tables still show the 1,750-sentence
+  corpus.
 - `CaQcRamqRecognizer`: the pattern now carries the birth month (01-12, 51-62) and day
   (01-31) ranges, so regex exports reject impossible dates too. The Python package
   still checks that the day exists in the month; exports do not.
