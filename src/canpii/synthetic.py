@@ -165,6 +165,16 @@ def ramq_bad_date(rng: Rng) -> str:
     return f"{_letters(rng, 4)} {yy:02d}{month:02d} {dd:02d}{_digits(rng, 2)}"
 
 
+def ramq_lower(rng: Rng, formatted: bool = True) -> str:
+    """Quebec NAM typed in lowercase, as in hand-entered text."""
+    return ramq(rng, formatted).lower()
+
+
+def ramq_bad_date_lower(rng: Rng) -> str:
+    """Lowercase NAM shape with an impossible birth month."""
+    return ramq_bad_date(rng).lower()
+
+
 def bn_bad_program(rng: Rng) -> str:
     """9 digits + a program identifier CRA does not use."""
     root = _digits(rng, 9, first_nonzero=True)
@@ -465,12 +475,72 @@ class LabeledExample:
     spans: tuple[Span, ...]
 
 
-def build_corpus(n_per_template: int = 5, seed: int = 2026) -> list[LabeledExample]:
+def build_corpus(
+    n_per_template: int = 5, seed: int = 2026, lowercase_ramq: bool = True
+) -> list[LabeledExample]:
     """Build a labeled bilingual corpus of positives, near-misses and negatives.
 
     "bare" templates (no context word) are still labeled as positives: they
     measure how much each recognizer depends on context.
+
+    With ``lowercase_ramq``, lowercase RAMQ positives (kind ``ramq_lower``),
+    lowercase impossible-date near-misses (kind ``ramq_bad_date_lower``) and
+    lowercase valid-date look-alikes labeled negative (kind
+    ``ramq_lookalike_lower``) are appended last, drawn from their own random
+    stream, so every example before them is identical to the corpus built
+    without them.
     """
+    out = _base_corpus(n_per_template, seed)
+    if lowercase_ramq:
+        out.extend(_lowercase_ramq_corpus(n_per_template, seed))
+    return out
+
+
+def _lowercase_ramq_corpus(n_per_template: int, seed: int) -> list[LabeledExample]:
+    rng = random.Random(f"{seed}:lowercase-ramq")
+    out: list[LabeledExample] = []
+    for lang, groups in _TEMPLATES["ramq"].items():
+        for group, templates in groups.items():
+            for template in templates:
+                for _ in range(n_per_template):
+                    value = ramq_lower(rng, rng.random() < 0.7)
+                    text = template.replace("{v}", value)
+                    start = template.index("{v}")
+                    out.append(
+                        LabeledExample(
+                            text,
+                            lang,
+                            "ramq_lower",
+                            group == "ctx",
+                            (Span("CA_HEALTH_NUMBER", start, start + len(value)),),
+                        )
+                    )
+    for lang, templates in _NEGATIVE_TEMPLATES.items():
+        for _ in range(n_per_template * 4):
+            template = rng.choice(templates)
+            text = template.replace("{v}", ramq_bad_date_lower(rng))
+            out.append(LabeledExample(text, lang, "ramq_bad_date_lower", False, ()))
+    # Look-alikes: lowercase codes whose digits form a valid birth date, with
+    # no context word. They are indistinguishable from a bare lowercase NAM,
+    # so labeling them negative is a choice: it makes the precision cost of
+    # scoring bare lowercase NAMs at the threshold visible.
+    for lang, templates in _LOOKALIKE_TEMPLATES.items():
+        for template in templates:
+            for _ in range(n_per_template * 2):
+                text = template.replace("{v}", ramq_lower(rng, rng.random() < 0.7))
+                out.append(LabeledExample(text, lang, "ramq_lookalike_lower", False, ()))
+    return out
+
+
+# No context word and no negative-context word: nothing but the code's shape
+# and its embedded date decides the score.
+_LOOKALIKE_TEMPLATES: dict[str, list[str]] = {
+    "en": ["Product code {v} on the label.", "Serial {v} is printed on the box."],
+    "fr": ["Code produit {v} sur l'étiquette.", "Numéro de série {v} imprimé sur la boîte."],
+}
+
+
+def _base_corpus(n_per_template: int, seed: int) -> list[LabeledExample]:
     rng = random.Random(seed)
     out: list[LabeledExample] = []
     for kind, by_lang in _TEMPLATES.items():

@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from canpii import synthetic
@@ -42,6 +44,46 @@ def test_generation_is_deterministic():
 def test_unknown_kind():
     with pytest.raises(KeyError):
         synthetic.generate("nope")
+
+
+def test_corpus_has_lowercase_ramq_positives_and_near_misses():
+    # Lowercase RAMQ NAMs score below uppercase ones (no case bonus), so the
+    # benchmark needs them to measure that score at all.
+    corpus = synthetic.build_corpus(n_per_template=2, seed=1)
+    positives = [ex for ex in corpus if ex.kind == "ramq_lower"]
+    near_misses = [ex for ex in corpus if ex.kind == "ramq_bad_date_lower"]
+    assert {ex.has_context for ex in positives} == {True, False}
+    for ex in positives:
+        (span,) = ex.spans
+        value = ex.text[span.start : span.end]
+        assert span.entity == "CA_HEALTH_NUMBER"
+        assert value[:4].islower() and v.ramq_valid(value), value
+    assert near_misses and all(not ex.spans for ex in near_misses)
+
+
+def test_corpus_has_lowercase_ramq_lookalikes_as_negatives():
+    # Valid-date lowercase codes with no context word are labeled negatives,
+    # so a score change that lets lowercase NAMs through shows its precision
+    # cost, not only its recall gain.
+    corpus = synthetic.build_corpus(n_per_template=2, seed=1)
+    lookalikes = [ex for ex in corpus if ex.kind == "ramq_lookalike_lower"]
+    assert lookalikes
+    for ex in lookalikes:
+        assert not ex.spans and not ex.has_context
+        match = re.search(r"\b[a-z]{4} ?\d{4} ?\d{4}\b", ex.text)
+        assert match and v.ramq_valid(match.group()), ex.text
+
+
+def test_lowercase_ramq_extension_leaves_the_rest_of_the_corpus_unchanged():
+    # Existing benchmark rows stay comparable only if the new examples are
+    # appended with their own random stream.
+    corpus = synthetic.build_corpus(n_per_template=2, seed=1)
+    new_kinds = {"ramq_lower", "ramq_bad_date_lower", "ramq_lookalike_lower"}
+    first_new = next(i for i, ex in enumerate(corpus) if ex.kind in new_kinds)
+    assert all(ex.kind in new_kinds for ex in corpus[first_new:])
+    assert corpus[:first_new] == synthetic.build_corpus(
+        n_per_template=2, seed=1, lowercase_ramq=False
+    )
 
 
 def test_corpus_spans_point_at_values():

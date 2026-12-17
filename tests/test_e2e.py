@@ -44,6 +44,30 @@ def test_detected_with_context(analyzer, rng, lang, template, kind):
     assert (entity, value) in _found(analyzer, text, lang), text
 
 
+@pytest.mark.parametrize(
+    ("text", "value", "expected"),
+    [
+        ("Carte RAMQ bouf 9451 1419.", "bouf 9451 1419", 0.75),
+        ("Carte RAMQ BOUF 9451 1419.", "BOUF 9451 1419", 0.85),
+    ],
+)
+def test_context_boosts_ramq(analyzer, text, value, expected):
+    scores = [
+        r.score
+        for r in analyzer.analyze(text, language="fr", entities=["CA_HEALTH_NUMBER"])
+        if text[r.start : r.end] == value
+    ]
+    assert scores and max(scores) == pytest.approx(expected)
+
+
+def test_lowercase_ramq_found_at_default_threshold():
+    from canpii import create_analyzer
+
+    text = "Référence bouf 9451 1419 reçue hier."
+    found = _found(create_analyzer(languages=["fr"]), text, "fr")
+    assert ("CA_HEALTH_NUMBER", "bouf 9451 1419") in found
+
+
 def test_tvq_context_boosts_bare_business_number(analyzer, rng):
     # A bare 9-digit root only passes the threshold thanks to context, so
     # this fails if "tvq" is missing from the BN context list ("tps" is
