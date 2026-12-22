@@ -195,8 +195,8 @@ canpii export --format presidio-yaml --preset quebec_law25
 
 **Regex-only exports lose validation.** LiteLLM's ad-hoc recognizers and gateway
 custom patterns are plain regular expressions: BC's MOD-11 checksum, the RAMQ
-birth-date check, the Luhn bonuses and the negative-context filter do not travel with
-them. Expect more false positives than with the Python package. The ContextForge
+day-in-month check, the Luhn bonuses and the negative-context filter do not travel with
+them (the RAMQ month and day ranges do: they are part of the regex). Expect more false positives than with the Python package. The ContextForge
 export keeps only patterns with a base score ≥ 0.3, because gateways without context
 support would otherwise redact every 7- to 12-digit number. All exported regexes avoid
 look-arounds and back-references so they also compile in Rust's `regex` crate.
