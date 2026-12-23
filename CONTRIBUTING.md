@@ -27,16 +27,15 @@ check a contribution without having to trust it.
 ```bash
 git clone https://github.com/ArthurJZL/canpii
 cd canpii
-uv sync
-uv pip install en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl \
-               fr_core_news_sm@https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl
+uv sync  # also installs the spaCy models
 uv run ruff check . && uv run ruff format --check .
 uv run pytest
 uv run python benchmarks/run_benchmark.py
 ```
 
 Tests that need spaCy models are marked `nlp` and are skipped automatically when the
-models are not installed; pattern-level tests always run.
+models are not installed; pattern-level tests always run. To work without the models,
+pass `--no-group models` to both `uv sync` and `uv run`.
 
 ## Recipe: add a province or identifier
 

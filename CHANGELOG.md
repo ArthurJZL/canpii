@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The format follows
   removed `ontarienne` (OHIP) and `poste` (negative context). Two French test
   sentences reworded, and a "Numéros de TPS et de TVQ" sentence added to the benchmark
   corpus (`benchmarks/RESULTS.md` and all README benchmark tables regenerated).
+- Development: `uv sync` installs the spaCy models, from a new `models` dependency
+  group. Before, they were a separate `uv pip install` that the next `uv sync` removed.
 - `_context.py` and `docs/entities.md` explain why the context lists must stay safe
   under substring matching even though `create_analyzer()` defaults to whole-word.
 - Benchmark: the corpus gains lowercase RAMQ positives, lowercase impossible-date
