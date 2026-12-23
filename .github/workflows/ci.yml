@@ -35,9 +35,9 @@ jobs:
       - name: Install spaCy small models
         run: uv pip install "en_core_web_sm @ $EN_MODEL" "fr_core_news_sm @ $FR_MODEL"
       - run: uv run pytest
-      - name: Benchmark smoke run
+      - name: Benchmark figures are up to date
         if: matrix.python-version == '3.13'
-        run: uv run python benchmarks/run_benchmark.py --n 2
+        run: uv run python benchmarks/run_benchmark.py --check
 
   test-without-models:
     # Pattern-level tests must pass even when spaCy models cannot be downloaded.

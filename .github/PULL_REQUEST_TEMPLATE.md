@@ -9,7 +9,8 @@
 
 ## Benchmark
 
-<!-- Paste the relevant rows from `uv run python benchmarks/run_benchmark.py`. -->
+<!-- Run `uv run python benchmarks/run_benchmark.py --write` and paste the relevant rows
+     from `benchmarks/RESULTS.md`, before and after. -->
 
 ## Checklist
 
