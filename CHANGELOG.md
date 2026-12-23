@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows
 - Benchmark: head-to-head recall of stock Presidio vs Presidio + canpii in
   `benchmarks/run_benchmark.py`, `benchmarks/RESULTS.md` and the README.
 - `docs/blog/`: draft article "What Presidio misses for Canadian PII".
+- `AGENTS.md`: rules for AI-assisted contributions and for coding agents.
 
 ### Changed
 

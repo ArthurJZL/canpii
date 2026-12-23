@@ -34,7 +34,7 @@
 + Permis de conduire <CA_DRIVER_LICENSE>.
 ```
 
-Stock Presidio has no recognizer for any of these Canadian identifiers. *(All identifiers on this page are synthetic.)*
+Stock Presidio has no recognizer for any of these Canadian identifiers. *(The identifiers on this page are synthetic, except `BOUF 9451 1419`, the example in a [Québec government leaflet](https://cdn-contenu.quebec.ca/cdn-contenu/sante/documents/Systeme_et_services_de_sante/regimes-assurance/feuillet_marqueur_X.pdf).)*
 
 **Try it in your browser:** [canpii demo on Streamlit Community Cloud](https://canpii.streamlit.app)
 
@@ -283,7 +283,7 @@ method and full tables are in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).
 
 **Know your province's health card or licence format? That's a small PR.** Each one is a self-contained recognizer + validator + tests, with a step-by-step recipe in [CONTRIBUTING.md](CONTRIBUTING.md) and ready-made [good first issues](https://github.com/ArthurJZL/canpii/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Francophones: reviewing the Québec French wording ([#7](https://github.com/ArthurJZL/canpii/issues/7)) is just as valuable as code.
 
-Every format rule must cite a source, and **never use real identifiers**, only synthetic ones. Commits are signed off (DCO).
+Every format rule must cite a source, and **never use real identifiers**, only synthetic ones or examples published by the issuing authority. Commits are signed off (DCO).
 
 ## Relationship to upstream Presidio
 
@@ -312,10 +312,10 @@ Every format rule must cite a source, and **never use real identifiers**, only s
 * **Detection is probabilistic.** Pattern recognizers miss identifiers and flag
   unrelated numbers. Do not rely on this package alone to protect sensitive data.
 * **Synthetic data only.** All identifiers in this repository, its tests and its
-  documentation are generated or obviously fake. Randomly generated values can still
-  coincide with issued identifiers; never use them as real identifiers. **Never commit,
-  paste or upload real identifiers** — not in issues, PRs, fixtures, screenshots or
-  logs. See [`SECURITY.md`](SECURITY.md).
+  documentation are generated, obviously fake, or examples published by the issuing
+  authority. Randomly generated values can still coincide with issued identifiers; never
+  use them as real identifiers. **Never commit, paste or upload real identifiers** — not
+  in issues, PRs, fixtures, screenshots or logs. See [`SECURITY.md`](SECURITY.md).
 * Government programs and agencies are named only to describe the identifiers they
   issue; no endorsement is implied.
 
