@@ -1,7 +1,5 @@
 # AGENTS.md
 
-> **Draft for discussion.** Comments welcome in the PR that adds this file.
-
 This file is for **AI coding agents** working in this repository and the **people** who
 use them to contribute. [CONTRIBUTING.md](CONTRIBUTING.md) applies to every contribution.
 This file adds what matters when an agent does the work.
