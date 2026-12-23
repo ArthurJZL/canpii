@@ -38,10 +38,10 @@ care about is that a person stands behind every change:
 2. **Never invent a source.** Every format rule needs a source URL that a human has
    opened and checked. If you cannot cite one, say so and leave the rule out. Do not
    cite a URL you have not read.
-3. **Never make an unofficial rule reject a match.** Secondary and community rules may
-   only add score (`unverified_check`); only official rules may reject
-   (`verified_check`), except in `strict=True` mode. Flag any change that adds a new way
-   to drop matches.
+3. **Never make an unofficial rule reject a match by default.** Only official rules may do
+   that (`verified_check`). Secondary and community rules may only add score
+   (`unverified_check`), unless the user turns on `strict=True`. Flag any change that adds
+   a new way to drop matches.
 4. **Never copy code** from other projects with incompatible licenses or from open
    upstream Presidio pull requests. Write from the public specification and link the
    upstream PR instead.
