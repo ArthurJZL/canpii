@@ -63,8 +63,9 @@ Example: Manitoba PHIN (`CA_HEALTH_NUMBER`, province `MB`).
 7. **Docs.** Add a row to `docs/entities.md` (rule, confidence, source URL), update the
    matrix in `docs/roadmap.md` and the table in `README.md`, and add a line to the
    `Unreleased` section of `CHANGELOG.md`.
-8. **Benchmark.** Run `benchmarks/run_benchmark.py` and paste the table for your entity
-   into the PR description.
+8. **Benchmark.** Run `uv run python benchmarks/run_benchmark.py --write`, commit the
+   updated `benchmarks/RESULTS.md` and `README.md`, and paste the table for your entity
+   into the PR description. CI fails if the figures are out of date.
 
 ## Pull request checklist
 

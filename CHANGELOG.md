@@ -29,8 +29,12 @@ All notable changes to this project are documented here. The format follows
 - Benchmark: the corpus gains lowercase RAMQ positives, lowercase impossible-date
   near-misses and lowercase valid-date look-alikes labeled negative (1,970 sentences).
   `benchmarks/RESULTS.md` is regenerated and has a new "Lowercase RAMQ without context
-  words" table of raw counts. The README benchmark tables still show the 1,750-sentence
-  corpus.
+  words" table of raw counts.
+- Benchmark: `run_benchmark.py --write` generates `benchmarks/RESULTS.md` and the README's
+  figures, and `--check` fails in CI when they are out of date. The README now shows the
+  1,970-sentence corpus: `CA_HEALTH_NUMBER` precision with context words goes from 0.85 to
+  0.65, mostly because of the lowercase look-alikes that corpus added. The README's two
+  full tables are gone; they are in `benchmarks/RESULTS.md`.
 - `CaQcRamqRecognizer`: the pattern now carries the birth month (01-12, 51-62) and day
   (01-31) ranges, so regex exports reject impossible dates too. The Python package
   still checks that the day exists in the month; exports do not.
