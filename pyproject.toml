@@ -74,6 +74,15 @@ dev = [
     "presidio-anonymizer>=2.2.365",
     "cohere>=7.3",  # lets tests/test_cohere_example.py drive the real SDK offline
 ]
+# spaCy models for the `nlp` tests and the benchmark. `uv sync` installs them by default;
+# users of the package install their own (see README.md).
+models = [
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "fr-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl",
+]
+
+[tool.uv]
+default-groups = ["dev", "models"]
 
 [tool.hatch.build.targets.sdist]
 include = [
