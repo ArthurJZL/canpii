@@ -415,12 +415,9 @@ def readme_blocks(run: BenchmarkRun) -> dict[str, str]:
         cells = [_ratio(c[k], c["gold"]) for k in ("stock_same", "stock_any", "canpii_same")]
         return f"| {name} | {c['gold']} | " + " | ".join(cells) + " |"
 
-    precisions = [
-        tp / (tp + fp)
-        for counts in run.whole_word.values()
-        for tp, fp, _ in (counts.get(e, [0, 0, 0]) for e in CANPII_ENTITIES)
-        if tp + fp
-    ]
+    # Same counts as the accuracy table, which the sentence with the range links to.
+    accuracy = {e: run.whole_word[True].get(e, [0, 0, 0]) for e in CANPII_ENTITIES}
+    precisions = [tp / (tp + fp) for tp, fp, _ in accuracy.values() if tp + fp]
     recall_block = [
         f"Recall on the {total['gold']} labeled Canadian identifiers of the benchmark corpus, "
         f"threshold {run.threshold}, same spaCy models for both:",
@@ -439,7 +436,8 @@ def readme_blocks(run: BenchmarkRun) -> dict[str, str]:
         f"with **no context word** it finds {_found_without_context(run, 'CA_PASSPORT')} passport "
         f"numbers and {_found_without_context(run, 'CA_BANK_ACCOUNT')} bank numbers "
         "(context-only patterns, by design). Recall is not the whole story: canpii's precision "
-        f"on this corpus is {min(precisions):.2f} to {max(precisions):.2f} "
+        "on this corpus, with context words present, is "
+        f"{min(precisions):.2f} to {max(precisions):.2f} "
         "([details](#how-accurate-is-it)).",
     ]
     accuracy_block = [
@@ -449,8 +447,7 @@ def readme_blocks(run: BenchmarkRun) -> dict[str, str]:
         "| Entity | Precision | Recall |",
         "|---|---:|---:|",
     ]
-    for e in CANPII_ENTITIES:
-        tp, fp, fn = run.whole_word[True].get(e, [0, 0, 0])
+    for e, (tp, fp, fn) in accuracy.items():
         accuracy_block.append(f"| {e} | {_ratio(tp, tp + fp, 2)} | {_ratio(tp, tp + fn, 2)} |")
     return {"recall": "\n".join(recall_block), "accuracy": "\n".join(accuracy_block)}
 

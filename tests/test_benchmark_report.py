@@ -83,6 +83,13 @@ def test_write_fills_the_readme_blocks_and_keeps_the_rest(bench, tmp_path):
     assert blocks.sub(r"\1\3", readme) == blocks.sub(r"\1\3", README)
 
 
+def test_readme_precision_range_matches_the_table_it_links_to(bench, tmp_path):
+    bench.main(["--write"])
+    readme = (tmp_path / "README.md").read_text(encoding="utf-8")
+    # 3 / (3 + 1), with context words. Over every sentence it would be 4 / (4 + 6).
+    assert "with context words present, is 0.75 to 0.75" in " ".join(readme.split())
+
+
 @pytest.mark.parametrize(
     ("name", "other"), [("README.md", "RESULTS.md"), ("benchmarks/RESULTS.md", "README.md")]
 )

@@ -53,7 +53,7 @@ Recall on the 770 labeled Canadian identifiers of the benchmark corpus, threshol
 | CA_DRIVER_LICENSE | 180 | 0.000 | 0.478 | 0.778 |
 | **All five** | 770 | 0.000 | 0.525 | 0.797 |
 
-"Flagged as anything" counts a span as soon as stock Presidio tags any part of it as any entity, usually `PHONE_NUMBER`, `DATE_TIME` or `US_DRIVER_LICENSE`; it covers the whole identifier for 0.345 of the spans. In sentences with a context word, canpii's recall over the five entities is 1.000. In sentences with **no context word** it finds 0 of 20 passport numbers and 0 of 60 bank numbers (context-only patterns, by design). Recall is not the whole story: canpii's precision on this corpus is 0.65 to 1.00 ([details](#how-accurate-is-it)).
+"Flagged as anything" counts a span as soon as stock Presidio tags any part of it as any entity, usually `PHONE_NUMBER`, `DATE_TIME` or `US_DRIVER_LICENSE`; it covers the whole identifier for 0.345 of the spans. In sentences with a context word, canpii's recall over the five entities is 1.000. In sentences with **no context word** it finds 0 of 20 passport numbers and 0 of 60 bank numbers (context-only patterns, by design). Recall is not the whole story: canpii's precision on this corpus, with context words present, is 0.65 to 1.00 ([details](#how-accurate-is-it)).
 <!-- benchmark:recall:end -->
 
 **Caveat:** this is a synthetic template corpus written by this project, so it is a regression benchmark, not a real-world accuracy estimate. Method and full tables: [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).

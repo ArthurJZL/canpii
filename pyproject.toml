@@ -4,6 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "canpii"
+# When you change the version, change it in src/canpii/__init__.py too. Then run `uv sync`,
+# `scripts/generate_docs.py` and `benchmarks/run_benchmark.py --write`, or CI will fail:
+# the bundled registry and benchmarks/RESULTS.md name the version.
 version = "0.1.0"
 description = "Canadian PII recognizers (health numbers, passport, BN, bank, driver's licences) for Microsoft Presidio, with English/French context, LiteLLM/MCP-gateway exports and PIPEDA/PHIPA/Law 25 presets."
 readme = "README.md"
