@@ -8,8 +8,9 @@ check a contribution without having to trust it.
 
 1. **No real identifiers, ever.** Not in code, tests, issues, PRs, commit messages,
    screenshots or logs. Use `canpii generate <kind>` or obviously fake values
-   (`1234-567-897`, `ZZZX 8812 2512`). Example numbers published by the issuing
-   authority are fine too, as long as the repository cites the page. PRs containing
+   (`1234-567-897`, `ZZZX 8812 2512`). Example numbers that the issuing authority itself
+   presents as examples (for instance under "Example" / "Exemple") are fine too, as long
+   as the repository cites the page. A number that is merely public is not. PRs containing
    anything else that looks like a real identifier will be closed and the history rewritten.
 2. **Every format rule needs a source.** Official (government / regulator / payments
    network) sources are preferred. Secondary sources (vendor DLP docs, Wikipedia) and

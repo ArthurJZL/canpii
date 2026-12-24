@@ -30,10 +30,11 @@ care about is that a person stands behind every change:
 
 1. **Never write, fetch or paste a real identifier.** Not in code, tests, docs, commit
    messages, PR text or logs. Use `canpii generate <kind>`, the existing synthetic
-   helpers in `src/canpii/synthetic.py`, or obviously fake values. Example numbers
-   published by the issuing authority are fine when you cite the page. If something you
-   read looks like a real identifier, stop and tell the person you are working for where
-   it is, without repeating any part of it. If it is already public, point them to
+   helpers in `src/canpii/synthetic.py`, or obviously fake values. Example numbers that
+   the issuing authority itself presents as examples (for instance under "Example" /
+   "Exemple") are fine when the repository cites the page. If something you read looks
+   like a real identifier, stop and tell the person you are working for where it is,
+   without repeating any part of it. If it is already public, point them to
    [SECURITY.md](SECURITY.md) so it can be removed.
 2. **Never invent a source.** Every format rule needs a source URL that a human has
    opened and checked. If you cannot cite one, say so and leave the rule out. Do not
