@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --python 3.13
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
+      - run: uv sync --python 3.13 --no-group models
+      - run: uv run --no-group models ruff check .
+      - run: uv run --no-group models ruff format --check .
 
   test:
     runs-on: ubuntu-latest
