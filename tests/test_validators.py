@@ -70,6 +70,7 @@ class TestRamq:
     def test_official_example(self):
         # Example from the Quebec MSSS "marqueur X" leaflet: BOUF 9451 1419,
         # female (month 51 = January + 50), born on the 14th.
+        # https://cdn-contenu.quebec.ca/cdn-contenu/sante/documents/Systeme_et_services_de_sante/regimes-assurance/feuillet_marqueur_X.pdf
         info = v.ramq_parse("BOUF 9451 1419")
         assert info is not None
         assert info.letters == "BOUF"

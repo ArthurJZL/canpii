@@ -17,13 +17,17 @@ This project handles detection of **sensitive identifiers**. Please:
 ## Reporting a vulnerability
 
 Examples: a regex with catastrophic backtracking (ReDoS), an exporter that produces a
-configuration which silently disables redaction, or a detection bypass for a
-documented format.
+configuration which silently disables redaction, a systematic bypass that defeats
+detection across recognizers (for example an input transformation such as Unicode
+look-alikes or unusual whitespace), or anything that contains real data.
 
 Please report privately via
 [GitHub private vulnerability reporting](https://github.com/ArthurJZL/canpii/security/advisories/new)
 or by email to arthurjin1998@gmail.com with the subject `canpii security`.
 Do not open a public issue for vulnerabilities.
+
+A missed or wrong detection for a single format is an ordinary bug: open a public issue
+and reproduce it with synthetic values.
 
 We aim to acknowledge reports within 5 business days. This is a volunteer-maintained
 project; there is no bug bounty.
