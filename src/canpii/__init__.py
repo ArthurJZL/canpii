@@ -16,7 +16,7 @@ Or add the recognizers to an analyzer you already have::
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from canpii.presets import PRESETS, Preset, get_preset
 from canpii.recognizers import *  # noqa: F403

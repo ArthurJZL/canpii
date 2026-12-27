@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Added
 
 - `demo/`: Streamlit demo app, ready to deploy on Streamlit Community Cloud.
@@ -20,7 +22,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - French context words reviewed for Québec usage: added `tvq` (business number);
-  removed `ontarienne` (OHIP) and `poste` (negative context). Two French test
+  removed `ontarienne` (OHIP) and `poste` (negative context), so a phone extension after
+  "poste" can now be reported when a bank or health word is nearby. Two French test
   sentences reworded, and a "Numéros de TPS et de TVQ" sentence added to the benchmark
   corpus (`benchmarks/RESULTS.md` and all README benchmark tables regenerated).
 - Development: `uv sync` installs the spaCy models, from a new `models` dependency
@@ -32,10 +35,10 @@ All notable changes to this project are documented here. The format follows
   `benchmarks/RESULTS.md` is regenerated and has a new "Lowercase RAMQ without context
   words" table of raw counts.
 - Benchmark: `run_benchmark.py --write` generates `benchmarks/RESULTS.md` and the README's
-  figures, and `--check` fails in CI when they are out of date. The README now shows the
-  1,970-sentence corpus: `CA_HEALTH_NUMBER` precision with context words goes from 0.85 to
-  0.65, mostly because of the lowercase look-alikes that corpus added. The README's two
-  full tables are gone; they are in `benchmarks/RESULTS.md`.
+  figures, and `--check` fails in CI when they are out of date. The README's two full tables
+  are gone; they are in `benchmarks/RESULTS.md`.
+- README: the banner and the links to repository files are absolute, so that they also work
+  on PyPI.
 - `CaQcRamqRecognizer`: the pattern now carries the birth month (01-12, 51-62) and day
   (01-31) ranges, so regex exports reject impossible dates too. The Python package
   still checks that the day exists in the month; exports do not.
@@ -43,6 +46,9 @@ All notable changes to this project are documented here. The format follows
   context word ("order", "commande", ...) comes within 48 characters before it, unless
   one of the recognizer's own context words is there too. Uppercase matches are
   unaffected. Python package only; exports have no negative context.
+  Known limitation: the context word must appear in its listed form, so a lowercase NAM
+  after "order for patients" or "commande de cartes" (plurals) was found by 0.1.0 and is
+  not found by 0.2.0.
 
 ### Fixed
 
@@ -52,6 +58,10 @@ All notable changes to this project are documented here. The format follows
   Regex exports carry the new 0.40: in the LiteLLM export, at its 0.4 threshold, RAMQ
   now matches without context in any letter case. A `--min-score` of up to 0.40 now
   keeps the RAMQ pattern in regex exports, ContextForge included.
+  The cost: lowercase codes that have the RAMQ shape and a valid birth date, with no context
+  word, are now reported too. On the same 1,970-sentence benchmark corpus, 0.1.0 finds 0 of
+  20 lowercase NAMs without context and flags 0 of 80 look-alikes; 0.2.0 finds 20 of 20 and
+  flags 80 of 80. `CA_HEALTH_NUMBER` precision with context words goes from 0.88 to 0.65.
 
 ## [0.1.0] - 2026-11-05
 
@@ -73,5 +83,6 @@ All notable changes to this project are documented here. The format follows
   guardrail config), ContextForge `custom_patterns`, generic regex JSON and Presidio YAML.
 - Synthetic data generator, labeled bilingual benchmark, docs with sourced format table.
 
-[Unreleased]: https://github.com/ArthurJZL/canpii/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ArthurJZL/canpii/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ArthurJZL/canpii/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ArthurJZL/canpii/releases/tag/v0.1.0

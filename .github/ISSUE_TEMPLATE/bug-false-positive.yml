@@ -40,7 +40,7 @@ body:
     id: versions
     attributes:
       label: Versions
-      placeholder: "canpii 0.1.0, presidio-analyzer 2.2.366, Python 3.12, spaCy model"
+      placeholder: "canpii 0.2.0, presidio-analyzer 2.2.366, Python 3.12, spaCy model"
     validations:
       required: true
   - type: checkboxes
