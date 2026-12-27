@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="canpii: detect the Canadian PII that Presidio misses" width="100%">
+  <img src="https://raw.githubusercontent.com/ArthurJZL/canpii/main/docs/assets/banner.png" alt="canpii: detect the Canadian PII that Presidio misses" width="100%">
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@ Recall on the 770 labeled Canadian identifiers of the benchmark corpus, threshol
 "Flagged as anything" counts a span as soon as stock Presidio tags any part of it as any entity, usually `PHONE_NUMBER`, `DATE_TIME` or `US_DRIVER_LICENSE`; it covers the whole identifier for 0.345 of the spans. In sentences with a context word, canpii's recall over the five entities is 1.000. In sentences with **no context word** it finds 0 of 20 passport numbers and 0 of 60 bank numbers (context-only patterns, by design). Recall is not the whole story: canpii's precision on this corpus, with context words present, is 0.65 to 1.00 ([details](#how-accurate-is-it)).
 <!-- benchmark:recall:end -->
 
-**Caveat:** this is a synthetic template corpus written by this project, so it is a regression benchmark, not a real-world accuracy estimate. Method and full tables: [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).
+**Caveat:** this is a synthetic template corpus written by this project, so it is a regression benchmark, not a real-world accuracy estimate. Method and full tables: [`benchmarks/RESULTS.md`](https://github.com/ArthurJZL/canpii/blob/main/benchmarks/RESULTS.md).
 
 ## Why
 
@@ -143,7 +143,7 @@ registry = RecognizerRegistryProvider(
 
 **Federal:** ✅ SIN · ✅ postal code · ✅ passport · ✅ CRA Business Number (`CA_BN`) · ✅ bank transit / routing / account · [🙋 IRCC UCI #6](https://github.com/ArthurJZL/canpii/issues/6)
 
-✅ supported · 🙋 **open for contributors**: pick one ([how](CONTRIBUTING.md)).
+✅ supported · 🙋 **open for contributors**: pick one ([how](https://github.com/ArthurJZL/canpii/blob/main/CONTRIBUTING.md)).
 
 <details>
 <summary>Formats and validation rules for every entity</summary>
@@ -163,7 +163,7 @@ registry = RecognizerRegistryProvider(
 | `CA_SIN`, `CA_POSTAL_CODE` | federal | — | upstream Presidio recognizers, enabled by `register_all()` | — | en, fr |
 
 Every rule, with its source URL and confidence level, is in
-[`docs/entities.md`](docs/entities.md). Rules that are only **secondary** or
+[`docs/entities.md`](https://github.com/ArthurJZL/canpii/blob/main/docs/entities.md). Rules that are only **secondary** or
 **community-sourced** never reject a match on their own; they raise the score when
 they pass (pass `strict=True` to also reject on failure). Rules from **official**
 sources reject matches that fail them.
@@ -213,8 +213,8 @@ check.
 
 ## Examples
 
-* [`examples/cohere_rag_redaction`](examples/cohere_rag_redaction/): redact Canadian PII with canpii, then do RAG with Cohere Embed and Chat. Includes reversible pseudonymization (`<CA_HEALTH_NUMBER_1>` placeholders with a local mapping), a check that no raw identifier is in any outgoing payload, and a `--dry-run` mode that needs no API key.
-* [`demo/`](demo/): a Streamlit app you can run locally or deploy on Streamlit Community Cloud.
+* [`examples/cohere_rag_redaction`](https://github.com/ArthurJZL/canpii/tree/main/examples/cohere_rag_redaction): redact Canadian PII with canpii, then do RAG with Cohere Embed and Chat. Includes reversible pseudonymization (`<CA_HEALTH_NUMBER_1>` placeholders with a local mapping), a check that no raw identifier is in any outgoing payload, and a `--dry-run` mode that needs no API key.
+* [`demo/`](https://github.com/ArthurJZL/canpii/tree/main/demo): a Streamlit app you can run locally or deploy on Streamlit Community Cloud.
 
 ## How accurate is it?
 
@@ -231,7 +231,7 @@ On a bilingual synthetic benchmark (1,970 sentences, threshold 0.4), with contex
 | CA_DRIVER_LICENSE | 0.90 | 1.00 |
 <!-- benchmark:accuracy:end -->
 
-The table leaves out identifiers that have no context word, but counts every negative sentence. Most of the `CA_HEALTH_NUMBER` false positives are lowercase codes shaped like a RAMQ number, birth date included. Without a context word nothing tells the two apart, and the corpus labels them negative by choice ([counts](benchmarks/RESULTS.md#lowercase-ramq-without-context-words)).
+The table leaves out identifiers that have no context word, but counts every negative sentence. Most of the `CA_HEALTH_NUMBER` false positives are lowercase codes shaped like a RAMQ number, birth date included. Without a context word nothing tells the two apart, and the corpus labels them negative by choice ([counts](https://github.com/ArthurJZL/canpii/blob/main/benchmarks/RESULTS.md#lowercase-ramq-without-context-words)).
 
 This is a **regression benchmark on sentences we wrote, not a real-world accuracy estimate**. Along the way it surfaced a bug in upstream Presidio: `CA_SIN`'s context word "sin" matches inside "bu**sin**ess" ([presidio#2459](https://github.com/data-privacy-stack/presidio/issues/2459)). `create_analyzer()` avoids it by using whole-word context matching.
 
@@ -242,7 +242,7 @@ This is a **regression benchmark on sentences we wrote, not a real-world accurac
 with and without context words, and negatives including phone numbers, dates, order IDs,
 amounts, near-miss identifiers and "hard negatives" that put a context word next to an
 unrelated number) and reports precision/recall. The full tables, with and without context
-words, are in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md).
+words, are in [`benchmarks/RESULTS.md`](https://github.com/ArthurJZL/canpii/blob/main/benchmarks/RESULTS.md).
 
 How to read them:
 
@@ -268,7 +268,7 @@ prints the stock Presidio comparison shown [above](#canpii-vs-stock-presidio). W
 
 ## Contributing
 
-**Know your province's health card or licence format? That's a small PR.** Each one is a self-contained recognizer + validator + tests, with a step-by-step recipe in [CONTRIBUTING.md](CONTRIBUTING.md) and ready-made [good first issues](https://github.com/ArthurJZL/canpii/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Francophones: reviewing the Québec French wording ([#7](https://github.com/ArthurJZL/canpii/issues/7)) is just as valuable as code.
+**Know your province's health card or licence format? That's a small PR.** Each one is a self-contained recognizer + validator + tests, with a step-by-step recipe in [CONTRIBUTING.md](https://github.com/ArthurJZL/canpii/blob/main/CONTRIBUTING.md) and ready-made [good first issues](https://github.com/ArthurJZL/canpii/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Francophones: reviewing the Québec French wording ([#7](https://github.com/ArthurJZL/canpii/issues/7)) is just as valuable as code.
 
 Every format rule must cite a source, and **never use real identifiers**, only synthetic ones or numbers the issuing authority itself presents as examples. Commits are signed off (DCO).
 
@@ -290,7 +290,7 @@ Every format rule must cite a source, and **never use real identifiers**, only s
   for one minor release, then delegate.
 * Upstreaming plan: recognizers whose formats are backed by official sources (BC PHN,
   RAMQ first) will be proposed to Presidio as individual PRs, in Presidio's code style,
-  once they have had real-world use here. See [`docs/roadmap.md`](docs/roadmap.md).
+  once they have had real-world use here. See [`docs/roadmap.md`](https://github.com/ArthurJZL/canpii/blob/main/docs/roadmap.md).
 
 ## Disclaimer
 
@@ -302,10 +302,10 @@ Every format rule must cite a source, and **never use real identifiers**, only s
   documentation are generated, obviously fake, or presented as examples by the issuing
   authority itself. Randomly generated values can still coincide with issued identifiers;
   never use them as real identifiers. **Never commit, paste or upload real identifiers** — not
-  in issues, PRs, fixtures, screenshots or logs. See [`SECURITY.md`](SECURITY.md).
+  in issues, PRs, fixtures, screenshots or logs. See [`SECURITY.md`](https://github.com/ArthurJZL/canpii/blob/main/SECURITY.md).
 * Government programs and agencies are named only to describe the identifiers they
   issue; no endorsement is implied.
 
 ## License
 
-[Apache-2.0](LICENSE). Presidio is MIT-licensed; see [`NOTICE`](NOTICE).
+[Apache-2.0](https://github.com/ArthurJZL/canpii/blob/main/LICENSE). Presidio is MIT-licensed; see [`NOTICE`](https://github.com/ArthurJZL/canpii/blob/main/NOTICE).
